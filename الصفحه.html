@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام البيع والشراء</title>
+    <link rel="stylesheet" href="uy.css">
+</head>
+<body>
+
+    <!-- الشاشة الرئيسية -->
+    <section id="homeScreen" class="screen active">
+        <div class="home-container">
+            <div class="logo">🛒</div>
+            <h1>مرحباً بك</h1>
+            <p class="subtitle">اختر نوع حسابك للمتابعة</p>
+
+            <div class="role-buttons">
+                <button class="role-btn seller-btn" onclick="showScreen('sellerScreen')">
+                    <span class="icon">🏪</span>
+                    <span class="label">بائع</span>
+                    <span class="desc">أريد عرض منتجاتي للبيع</span>
+                </button>
+
+                <button class="role-btn buyer-btn" onclick="showScreen('buyerScreen')">
+                    <span class="icon">🛍️</span>
+                    <span class="label">مشتري</span>
+                    <span class="desc">أريد البحث عن منتجات للشراء</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- شاشة البائع -->
+    <section id="sellerScreen" class="screen">
+        <button class="back-btn" onclick="showScreen('homeScreen')">← رجوع</button>
+
+        <div class="container">
+            <h1>🏙️ اختر محافظتك</h1>
+            <p class="subtitle">اختر المحافظة التي تريد البيع فيها</p>
+
+            <div class="search-box">
+                <input type="text" id="sellerSearch" placeholder="ابحث عن محافظة..." onkeyup="searchGovernorate('seller')">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="governorates-grid" id="sellerGrid"></div>
+            <div class="no-results" id="sellerNoResults">❌ لا توجد نتائج مطابقة</div>
+        </div>
+    </section>
+
+    <!-- شاشة المشتري -->
+    <section id="buyerScreen" class="screen">
+        <button class="back-btn buyer-back" onclick="showScreen('homeScreen')">← رجوع</button>
+
+        <div class="container">
+            <h1>🗺️ اختر محافظتك</h1>
+            <p class="subtitle">اختر المحافظة التي تريد الشراء منها</p>
+
+            <div class="search-box">
+                <input type="text" id="buyerSearch" placeholder="ابحث عن محافظة..." onkeyup="searchGovernorate('buyer')">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="governorates-grid buyer-grid" id="buyerGrid"></div>
+            <div class="no-results" id="buyerNoResults">❌ لا توجد نتائج مطابقة</div>
+        </div>
+    </section>
+
+    <!-- شاشة إضافة الدواء -->
+<section id="addProductScreen" class="screen">
+    <button class="back-btn" onclick="goBackToGovernorates()">← رجوع</button>
+
+    <div class="container form-container">
+        <h1>💊 إضافة دواء جديد</h1>
+        <p class="subtitle" id="selectedGovernorate">المحافظة: </p>
+<form id="productForm" onsubmit="submitProduct(event)">
+    
+    <!-- المجموعة الأولى (الافتراضية) -->
+    <div class="drug-group" id="drugGroup_1">
+        <div class="group-header">
+            <span class="group-number">💊 الدواء الأول</span>
+        </div>
+
+        <div class="form-group">
+            <label>💊 اسم الدواء</label>
+            <input type="text" name="drugName_1" placeholder="مثال: باراسيتامول 500mg" required>
+        </div>
+
+        <div class="form-group">
+            <label>💰 السعر (ريال)</label>
+            <input type="number" name="drugPrice_1" placeholder="مثال: 1500" min="0" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label>🏥 اسم الصيدلية</label>
+            <input type="text" name="pharmacyName_1" placeholder="مثال: صيدلية الشفاء" required>
+        </div>
+
+        <div class="form-group">
+            <label>📝 الوصف (اختياري)</label>
+            <textarea name="drugDescription_1" placeholder="أضف وصف إضافي للدواء..." rows="3"></textarea>
+        </div>
+    </div>
+
+    <!-- حاوية المجموعات الإضافية -->
+    <div id="dynamicDrugs"></div>
+
+    <!-- زر إضافة دواء جديد -->
+    <button type="button" class="add-drug-btn" onclick="addNewDrug()">
+        <span class="plus-icon">+</span> إضافة دواء جديد
+    </button>
+
+    <button type="submit" class="submit-btn">✅ حفظ جميع الأدوية</button>
+</form>
+
+    <script src="ld.js"></script>
+</body>
+</html>
